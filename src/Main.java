@@ -1,63 +1,64 @@
-import model.*;
 import exceptions.*;
+import model.Concierto;
+import model.Usuario;
 
 public class Main {
 
     public static void main(String[] args) {
 
-        Concierto concierto = new Concierto("Rock Fest", true, 1, 100);
+        Concierto concierto1 = new Concierto("RockFest", false, 2);
+        Concierto concierto2 = new Concierto("PopNight", true, 1);
+
         Usuario usuario = new Usuario("Carlos");
 
-        // 1️⃣ CeroEntradasException
+        //CeroEntradasException
         try {
-            concierto.calcularPrecioMedio();
+            concierto1.calcularPrecioMedio();
         } catch (CeroEntradasExceptions e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 2️⃣ ConciertoInactivoException
-        Concierto inactivo = new Concierto("Pop Fest", false, 10, 80);
+        // ConciertoInactivoException
         try {
-            usuario.comprarEntrada(inactivo, Entradas.Tipo.GRADA);
+            usuario.comprarEntrada(concierto1, 50);
         } catch (Exception e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 3️⃣ Compra correcta
+        //Compra válida
         try {
-            usuario.comprarEntrada(concierto, Entradas.Tipo.VIP);
+            usuario.comprarEntrada(concierto2, 40);
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 4️⃣ ConciertoYaAsistidoException
+        // ConciertoYaAsistidoException
         try {
-            usuario.comprarEntrada(concierto, Entradas.Tipo.GRADA);
+            usuario.comprarEntrada(concierto2, 40);
         } catch (Exception e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 5️⃣ AforoCompletoException
+        // AforoCompletoException
         Usuario usuario2 = new Usuario("Ana");
         try {
-            usuario2.comprarEntrada(concierto, Entradas.Tipo.GRADA);
+            usuario2.comprarEntrada(concierto2, 40);
         } catch (Exception e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 6️⃣ ConciertoNoAsistidoException
-        Concierto otro = new Concierto("Jazz Fest", true, 5, 50);
+        // ConciertoNoAsistidoException
         try {
-            usuario.valorar(otro, 8);
+            usuario2.valorar(concierto1, 8);
         } catch (Exception e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
 
-        // 7️⃣ ValoracionIncorrectaException
+        // ValoracionIncorrecta
         try {
-            usuario.valorar(concierto, 15);
+            usuario.valorar(concierto2, 15);
         } catch (Exception e) {
-            System.out.println("⚠️ Error: " + e.getMessage());
+            System.out.println("⚠ Error: " + e.getMessage());
         }
     }
 }

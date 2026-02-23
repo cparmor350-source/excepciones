@@ -2,6 +2,9 @@ package model;
 
 public class Entradas {
 
+    public Entradas(Concierto concierto, TipoEntrada tipoEntrada, int i) {
+    }
+
     public enum Tipo {
         GRADA, VIP
     }

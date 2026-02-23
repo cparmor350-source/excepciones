@@ -2,65 +2,60 @@ package model;
 
 import exceptions.*;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 public class Usuario {
 
     private String nombre;
-    private List<Concierto> conciertosAsistidos;
-    private Map<Concierto, Integer> valoraciones;
+    private Set<Concierto> conciertosAsistidos;
 
     public Usuario(String nombre) {
         this.nombre = nombre;
-        this.conciertosAsistidos = new ArrayList<>();
-        this.valoraciones = new HashMap<>();
+        this.conciertosAsistidos = new HashSet<>();
     }
 
-    public void comprarEntrada(Concierto concierto, Entradas.Tipo tipo)
+    public void comprarEntrada(Concierto concierto, double precio)
             throws ConciertoInactivoExceptions,
             ConciertoYaAsistidoExceptions,
             AforoCompletoExceptions {
 
         if (!concierto.isActivo()) {
-            throw new ConciertoInactivoExceptions();
+            throw new ConciertoInactivoExceptions("El concierto no está activo.");
         }
 
         if (conciertosAsistidos.contains(concierto)) {
-            throw new ConciertoYaAsistidoExceptions();
+            throw new ConciertoYaAsistidoExceptions("Ya has asistido a este concierto.");
         }
 
-        if (!concierto.hayAforoDisponible()) {
-            throw new AforoCompletoExceptions();
+        if (concierto.getEntradasVendidas() >= concierto.getAforoMaximo()) {
+            throw new AforoCompletoExceptions("No hay entradas disponibles. Aforo completo.");
         }
 
-        Entradas entrada = new Entradas(concierto, tipo);
-        concierto.venderEntrada(entrada);
+        concierto.venderEntrada(precio);
         conciertosAsistidos.add(concierto);
     }
 
-    public void valorar(Concierto concierto, int nota)
+    public void valorar(Concierto concierto, int valoracion)
             throws ConciertoNoAsistidoExceptions,
             ValoracionIncorrectaExceptions {
 
         if (!conciertosAsistidos.contains(concierto)) {
-            throw new ConciertoNoAsistidoExceptions();
+            throw new ConciertoNoAsistidoExceptions("No puedes valorar un concierto al que no has asistido.");
         }
 
-        if (nota < 0 || nota > 10) {
-            throw new ValoracionIncorrectaExceptions();
+        if (valoracion < 0 || valoracion > 10) {
+            throw new ValoracionIncorrectaExceptions("La valoración debe estar entre 0 y 10.");
         }
 
-        valoraciones.put(concierto, nota);
+        System.out.println("Valoración registrada: " + valoracion);
     }
 
-    public Map<Concierto, Integer> getValoraciones() {
-        return valoraciones;
+    public void comprarEntrada(Concierto concierto) {
     }
 
-    public String getNombre() {
-        return nombre;
+    public boolean getValoraciones() {
+
+        return false;
     }
 }
